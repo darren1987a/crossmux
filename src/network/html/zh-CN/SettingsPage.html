@@ -529,8 +529,7 @@ function renderCategory(settings) {
 
       showWebToast('设置已保存。', false);
     } catch (e) {
-      console.error(e);
-      showWebToast('错误：' + e.message, true);
+      showWebToast(showableWebError(e.message, '保存设置失败。'), true);
     }
 
     btn.textContent = '保存设置';
@@ -629,7 +628,7 @@ function renderCategory(settings) {
       showWebToast('Wi-Fi 网络已保存。', false);
       await loadWifiNetworks();
     } catch (e) {
-      showWebToast('错误：' + e.message, true);
+      showWebToast(showableWebError(e.message, '保存 Wi-Fi 网络失败。'), true);
     }
   }
 
@@ -645,7 +644,7 @@ function renderCategory(settings) {
       showWebToast('Wi-Fi 网络已删除。', false);
       await loadWifiNetworks();
     } catch (e) {
-      showWebToast('错误：' + e.message, true);
+      showWebToast(showableWebError(e.message, '删除 Wi-Fi 网络失败。'), true);
     }
   }
 
@@ -778,7 +777,7 @@ function renderCategory(settings) {
       showWebToast('OPDS 服务器已保存。', false);
       await loadOpdsServers();
     } catch (e) {
-      showWebToast('错误：' + e.message, true);
+      showWebToast(showableWebError(e.message, '保存 OPDS 书源失败。'), true);
     }
   }
 
@@ -794,7 +793,7 @@ function renderCategory(settings) {
       showWebToast('OPDS 服务器已删除。', false);
       await loadOpdsServers();
     } catch (e) {
-      showWebToast('错误：' + e.message, true);
+      showWebToast(showableWebError(e.message, '删除 OPDS 书源失败。'), true);
     }
   }
 

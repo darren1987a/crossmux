@@ -50,6 +50,35 @@ function showWebConfirm(message) {
   return showWebDialog('确认操作', message, true);
 }
 
+const webServerErrors = new Map([
+  ['Invalid path', '路径无效'],
+  ['Invalid folder name', '文件夹名称无效'],
+  ['Invalid file name', '文件名无效'],
+  ['Folder already exists', '文件夹已存在'],
+  ['Target already exists', '目标已存在'],
+  ['Item not found', '找不到项目'],
+  ['Destination not found', '找不到目标文件夹'],
+  ['Cannot move protected item', '无法移动受保护的项目'],
+  ['Cannot move into protected folder', '无法移入受保护的文件夹'],
+  ['Cannot rename protected item', '无法重命名受保护的项目'],
+  ['Cannot create protected item', '无法建立受保护的项目'],
+  ['Failed to create folder', '无法建立文件夹'],
+  ['Failed to rename file', '无法重命名文件'],
+  ['Failed to move file', '无法移动文件'],
+  ['SSID is required', '请输入 Wi-Fi 网络名称'],
+  ['Cannot add network (limit reached)', '已达到 Wi-Fi 网络数量上限'],
+  ['Cannot add server (limit reached)', '已达到服务器数量上限'],
+  ['Invalid custom HTTP header', '自定义 HTTP 请求头无效']
+]);
+
+function showableWebError(message, fallback) {
+  const detail = String(message ?? '').trim();
+  const translated = webServerErrors.get(detail);
+  if (translated) return translated;
+  if (detail) console.error(detail);
+  return fallback;
+}
+
 const webToast = document.getElementById('webToast');
 let webToastTimeout;
 

@@ -15,6 +15,8 @@ pio run -e waveshare_epaper_397_zh_tw
 
 編譯輸出位於 `.pio/build/waveshare_epaper_397_zh_tw/`。從其他韌體首次改刷時，先保留原始 Flash 備份，並使用此板的完整分段燒錄流程。 [Waveshare 板型筆記](waveshare-epaper-397.md) · [CrossMux 燒錄說明](../../README.md#install-firmware)
 
+如果板上已使用本板的 CrossMux 分割區，把 `firmware.bin` 放入 microSD，再從「設定 → 系統 → SD 卡韌體更新」選取。使用這個分支的建置檔更新，可繼續使用繁體中文介面。
+
 ## 翻譯與字型
 
 - 裝置上的字串在 `lib/I18n/translations/chinese-traditional.yaml`。修改文字時保留英語來源的格式參數和前後空白。

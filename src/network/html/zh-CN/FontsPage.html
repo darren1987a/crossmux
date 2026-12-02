@@ -158,7 +158,7 @@
           showWebToast('删除“' + name + '”失败。', true);
         }
       } catch (err) {
-        showWebToast('删除出错：' + err.message, true);
+        showWebToast(showableWebError(err.message, '删除字体失败。'), true);
       }
       await loadFonts();
     }
@@ -220,12 +220,12 @@
           const res = await fetch('/api/fonts/upload', { method: 'POST', body: formData });
           const data = await res.json();
           if (!data.ok) {
-            showWebToast(file.name + ' 上传失败：' + (data.error || '未知错误'), true);
+            showWebToast(file.name + '：' + showableWebError(data.error, '字体上传失败。'), true);
             await loadFonts();
             return;
           }
         } catch (err) {
-          showWebToast(file.name + ' 上传出错：' + err.message, true);
+          showWebToast(file.name + '：' + showableWebError(err.message, '字体上传失败。'), true);
           await loadFonts();
           return;
         }

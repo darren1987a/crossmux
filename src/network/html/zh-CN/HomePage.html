@@ -157,7 +157,7 @@
             ? data.freeHeap.toLocaleString('zh-CN') + ' 字节'
             : fallback;
         } catch (error) {
-          document.getElementById('status-note').textContent = '暂时无法读取设备状态：' + error.message;
+          document.getElementById('status-note').textContent = showableWebError(error.message, '暂时无法读取设备状态。');
         }
       }
       fetchStatus();

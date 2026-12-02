@@ -3263,7 +3263,7 @@
         window.location.reload();
       } else {
         const text = await res.text();
-        showWebAlert('删除失败：' + text);
+        showWebAlert(showableWebError(text, '删除失败，请检查文件是否仍在设备上。'));
         closeDeleteModal();
       }
     }).catch(() => {
@@ -5599,7 +5599,7 @@ function uploadFileHTTP(file, onProgress, onComplete, onError) {
         if (onComplete) onComplete();
         resolve();
       } else {
-        const error = xhr.responseText || 'Upload failed';
+        const error = showableWebError(xhr.responseText, '上传失败，请检查文件和连接。');
         if (onError) onError(error);
         reject(new Error(error));
       }
@@ -6008,7 +6008,7 @@ function retryAllFailedUploads() {
       if (xhr.status === 200) {
         window.location.reload();
       } else {
-        showWebAlert('创建文件夹失败：' + xhr.responseText);
+        showWebAlert(showableWebError(xhr.responseText, '创建文件夹失败。'));
       }
     };
 
@@ -6060,7 +6060,7 @@ function retryAllFailedUploads() {
       if (xhr.status === 200) {
         window.location.reload();
       } else {
-        showWebAlert('重命名失败：' + xhr.responseText);
+        showWebAlert(showableWebError(xhr.responseText, '重命名失败。'));
       }
       closeRenameModal();
     };
@@ -6170,7 +6170,7 @@ function retryAllFailedUploads() {
       if (xhr.status === 200) {
         window.location.reload();
       } else {
-        showWebAlert('移动失败：' + xhr.responseText);
+        showWebAlert(showableWebError(xhr.responseText, '移动失败。'));
       }
       closeMoveModal();
     };
