@@ -99,7 +99,7 @@ void formatGanzhiYearLabel(const AlmanacDay& d, char* buf, size_t sz) {
 
 void formatLunarFull(const AlmanacDay& d, char* buf, size_t sz) {
   // "闰四月初三" or "四月初三"
-  const char* leapPrefix = d.lunarLeap ? "闰" : "";
+  const char* leapPrefix = d.lunarLeap ? tr(STR_ALMANAC_LEAP_PREFIX) : "";
   std::snprintf(buf, sz, "%s%s%s", leapPrefix, chinese_almanac::kLunarMonthNames[(d.lunarMonth - 1) % 12],
                 chinese_almanac::kLunarDayNames[(d.lunarDay - 1) % 30]);
 }

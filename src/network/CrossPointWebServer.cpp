@@ -59,6 +59,9 @@ namespace web_zh_cn {
 #include "html/zh-CN/FontsPageHtml.generated.h"
 #include "html/zh-CN/HomePageHtml.generated.h"
 #include "html/zh-CN/PluginsPageHtml.generated.h"
+#ifdef CROSSMUX_WAVESHARE_ZH_TW
+#include "html/zh-CN/RunnerPageHtml.generated.h"
+#endif
 #include "html/zh-CN/SettingsPageHtml.generated.h"
 }  // namespace web_zh_cn
 namespace web_en {
@@ -146,7 +149,13 @@ constexpr uint16_t UDP_PORTS[] = {54982, 48123, 39001, 44044, 59678};
 constexpr uint16_t LOCAL_UDP_PORT = 8134;
 constexpr size_t FILE_LIST_BATCH_CAPACITY = 1400;
 
-bool useChineseWebUi() { return I18N.getLanguage() == Language::ZH_CN; }
+bool useChineseWebUi() {
+#ifdef CROSSMUX_WAVESHARE_ZH_TW
+  return I18N.getLanguage() == Language::ZH_TW;
+#else
+  return I18N.getLanguage() == Language::ZH_CN;
+#endif
+}
 
 struct LocalizedPage {
   const char* data;
@@ -3149,7 +3158,13 @@ void CrossPointWebServer::handlePluginsPage() const {
 
 void CrossPointWebServer::handlePluginRunnerPage() const {
   if (rejectIfPluginsDisabled()) return;
+#ifdef CROSSMUX_WAVESHARE_ZH_TW
+  const auto page = localizedPage(web_zh_cn::RunnerPageHtml, sizeof(web_zh_cn::RunnerPageHtml), RunnerPageHtml,
+                                  sizeof(RunnerPageHtml));
+  sendCompressedContent(server.get(), "text/html", page.data, page.size);
+#else
   sendCompressedContent(server.get(), "text/html", RunnerPageHtml, sizeof(RunnerPageHtml));
+#endif
   LOG_DBG("WEB", "Served plugin runner page");
 }
 

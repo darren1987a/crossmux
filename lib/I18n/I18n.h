@@ -35,7 +35,11 @@ class I18n {
   static const char* getCharacterSet(Language lang);
 
  private:
+#ifdef CROSSMUX_WAVESHARE_ZH_TW
+  I18n() : _language(Language::ZH_TW) {}
+#else
   I18n() : _language(Language::EN) {}
+#endif
 
   Language _language;
 };

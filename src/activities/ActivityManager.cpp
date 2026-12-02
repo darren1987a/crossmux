@@ -627,7 +627,11 @@ void ActivityManager::goToFullScreenMessage(std::string message, EpdFontFamily::
 
 void ActivityManager::goHome(HomeMenuItem initialMenuItem) {
   if (!CrossPointSettings::requiresOnboarding(SETTINGS.onboardingVersion)) {
+#ifdef CROSSMUX_WAVESHARE_ZH_TW
+    UserGuide::installIfPending(static_cast<Language>(SETTINGS.language) == Language::ZH_TW);
+#else
     UserGuide::installIfPending(static_cast<Language>(SETTINGS.language) == Language::ZH_CN);
+#endif
   }
   if (SETTINGS.uiTheme == CrossPointSettings::UI_THEME::INX) {
     mainTabFocus = MainTabFocus::Tabs;

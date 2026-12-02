@@ -336,15 +336,16 @@ def build_epub():
 BUNDLED_BUDGET = 128 * 1024
 
 
-def build_bundled(source_dir: Path, output_dir: Path, header_path: Path):
+def build_bundled(source_dir: Path, output_dir: Path, header_path: Path, chinese_locale: str = "zh-CN"):
     """Package small XHTML sources; fixed ZIP metadata keeps interruption retries reproducible."""
     output_dir.mkdir(parents=True, exist_ok=True)
     stylesheet = (source_dir / 'style.css').read_bytes()
     declarations = []
     total = 0
     ns = {'x': 'http://www.w3.org/1999/xhtml'}
+    chinese_filename = 'CrossMux使用手冊.epub' if chinese_locale == 'zh-TW' else 'CrossMux用户手册.epub'
     for language, symbol, filename in (
-        ('zh-CN', 'Chinese', 'CrossMux用户手册.epub'),
+        (chinese_locale, 'Chinese', chinese_filename),
         ('en', 'English', 'CrossMux User Guide.epub'),
     ):
         source = (source_dir / f'{language}.xhtml').read_text(encoding='utf-8')

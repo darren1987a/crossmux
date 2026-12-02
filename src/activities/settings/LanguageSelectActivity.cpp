@@ -16,6 +16,14 @@
 
 namespace fui = freeink::ui;
 
+namespace {
+#ifdef CROSSMUX_WAVESHARE_ZH_TW
+constexpr auto initialLanguage = Language::ZH_TW;
+#else
+constexpr auto initialLanguage = Language::ZH_CN;
+#endif
+}  // namespace
+
 LanguageSelectActivity::LanguageSelectActivity(GfxRenderer& renderer, MappedInputManager& mappedInput, const Mode mode)
     : UiListActivity("LanguageSelect", renderer, mappedInput), mode_(mode) {}
 
@@ -23,11 +31,10 @@ void LanguageSelectActivity::onEnter() {
   UiListActivity::onEnter();
   saveFailed_ = false;
 
-  // Initial onboarding offers Simplified Chinese first without changing the
+  // Initial onboarding highlights the build's default choice without changing the
   // active language until the user confirms. Other entry modes keep the
   // current language selected.
-  const auto selectedLang =
-      mode_ == Mode::Initial ? static_cast<uint8_t>(Language::ZH_CN) : static_cast<uint8_t>(I18N.getLanguage());
+  const auto selectedLang = static_cast<uint8_t>(mode_ == Mode::Initial ? initialLanguage : I18N.getLanguage());
   const auto* begin = std::begin(SORTED_LANGUAGE_INDICES);
   const auto* end = std::end(SORTED_LANGUAGE_INDICES);
   const auto* it = std::find(begin, end, selectedLang);
@@ -63,12 +70,12 @@ void LanguageSelectActivity::activateIndex(const int index) {
   const uint8_t previousOnboardingVersion = SETTINGS.onboardingVersion;
   SETTINGS.applyLanguageSelection(langIndex);
   const Language language = static_cast<Language>(langIndex);
-  const bool simplifiedChinese = language == Language::ZH_CN;
+  const bool useUtcPlusEight = language == Language::ZH_CN || language == initialLanguage;
   switch (mode_) {
     case Mode::Settings:
       break;
     case Mode::Initial:
-      SETTINGS.clockUtcOffsetQ = simplifiedChinese ? 80 : 48;
+      SETTINGS.clockUtcOffsetQ = useUtcPlusEight ? 80 : 48;
       SETTINGS.fontFamily = CrossPointSettings::NOTOSANS;
       SETTINGS.fontPointSize = 12;
       SETTINGS.onboardingVersion = CrossPointSettings::CURRENT_ONBOARDING_VERSION;

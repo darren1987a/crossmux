@@ -24,8 +24,13 @@ constexpr int kStatValueFont = NOTOSANS_16_FONT_ID;
 // UTF-8 strings for the 14 Chinese chess piece characters.
 // Indexed as [side][kind] where side 0=Red, 1=Black; kind: 0=King ... 6=Pawn.
 constexpr const char* kPieceChar[2][7] = {
+#ifdef CROSSMUX_WAVESHARE_ZH_TW
+    {"帥", "仕", "相", "馬", "俥", "砲", "兵"},  // Red
+    {"將", "士", "象", "馬", "車", "炮", "卒"},  // Black
+#else
     {"帅", "仕", "相", "馬", "俥", "砲", "兵"},  // Red
     {"将", "士", "象", "马", "车", "炮", "卒"},  // Black
+#endif
 };
 
 const char* modeLabel(ChineseChessMode m) {
@@ -656,7 +661,7 @@ void ChineseChessGameActivity::drawInfoPanel() {
     char timeBuf[8];
     gameFormatElapsed((s == Side::Red) ? redElapsedMs : blackElapsedMs, timeBuf, sizeof(timeBuf));
     // King glyph as label: 帅 for Red, 将 for Black. Both live in CHINESE_CHESS_FONT_ID.
-    const char* labelText = (s == Side::Red) ? "帅" : "将";
+    const char* labelText = kPieceChar[s == Side::Red ? 0 : 1][0];
     const int labelH = renderer.getTextHeight(CHINESE_CHESS_FONT_ID);
     const int labelW = renderer.getTextWidth(CHINESE_CHESS_FONT_ID, labelText);
     const int valH = renderer.getTextHeight(kStatValueFont);

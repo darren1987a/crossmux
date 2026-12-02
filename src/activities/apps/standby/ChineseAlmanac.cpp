@@ -6,6 +6,12 @@
 
 namespace chinese_almanac {
 
+#ifdef CROSSMUX_WAVESHARE_ZH_TW
+#define ALMANAC_LABEL(simplified, traditional) traditional
+#else
+#define ALMANAC_LABEL(simplified, traditional) simplified
+#endif
+
 // =====================================================================
 //  String tables — every rendered glyph must be present in the relevant CN
 //  bitmap subset (cn_common_chars.txt, plus cn_i18n_chars.txt for the 18pt
@@ -21,17 +27,21 @@ const char* const kBranchNames[12] = {
 };
 
 const char* const kZodiacNames[12] = {
-    "鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪",
+    "鼠", "牛", "虎", "兔", ALMANAC_LABEL("龙", "龍"), "蛇", ALMANAC_LABEL("马", "馬"), "羊",
+    "猴", ALMANAC_LABEL("鸡", "雞"), "狗", ALMANAC_LABEL("猪", "豬"),
 };
 
 // 24 solar terms, ordered starting from 立春.
 const char* const kSolarTermNames[24] = {
-    "立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至", "小暑", "大暑",
-    "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至", "小寒", "大寒",
+    "立春", "雨水", ALMANAC_LABEL("惊蛰", "驚蟄"), "春分", "清明", ALMANAC_LABEL("谷雨", "穀雨"), "立夏",
+    ALMANAC_LABEL("小满", "小滿"), ALMANAC_LABEL("芒种", "芒種"), "夏至", "小暑", "大暑",
+    "立秋", ALMANAC_LABEL("处暑", "處暑"), "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪",
+    "冬至", "小寒", "大寒",
 };
 
 const char* const kLunarMonthNames[12] = {
-    "正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "腊月",
+    "正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月",
+    ALMANAC_LABEL("腊月", "臘月"),
 };
 
 const char* const kLunarDayNames[30] = {
@@ -40,39 +50,51 @@ const char* const kLunarDayNames[30] = {
     "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十",
 };
 
+namespace {
+constexpr auto enterSchool = ALMANAC_LABEL("入学", "入學");
+constexpr auto attractWealth = ALMANAC_LABEL("纳财", "納財");
+constexpr auto openBusiness = ALMANAC_LABEL("开市", "開市");
+constexpr auto seekMedicalCare = ALMANAC_LABEL("求医", "求醫");
+constexpr auto meetFriends = ALMANAC_LABEL("会友", "會友");
+constexpr auto makeNets = ALMANAC_LABEL("结网", "結網");
+constexpr auto engagement = ALMANAC_LABEL("纳采", "納采");
+constexpr auto breakGround = ALMANAC_LABEL("动土", "動土");
+}
+
 // Yi/ji pools indexed by today's earthly branch (0..11). Activities are kept
 // to 2 CJK chars so they fit the 2×2 grid cells in the calendar face layout.
 // All chars are verified to be in the CN bitmap subset.
 const char* const kYiPool[12][4] = {
-    /* 子 */ {"祭典", "祈福", "出行", "入学"},
-    /* 丑 */ {"交易", "纳财", "开市", "立券"},
-    /* 寅 */ {"出行", "求医", "治病", "入学"},
-    /* 卯 */ {"会友", "美容", "沐浴", "结网"},
-    /* 辰 */ {"开市", "立券", "交易", "纳财"},
-    /* 巳 */ {"入学", "祭典", "求医", "祈福"},
-    /* 午 */ {"祭典", "祈福", "出行", "纳采"},
-    /* 未 */ {"嫁娶", "纳采", "结网", "纳财"},
-    /* 申 */ {"开市", "出行", "纳财", "立券"},
-    /* 酉 */ {"嫁娶", "祭典", "立券", "纳财"},
+    /* 子 */ {"祭典", "祈福", "出行", enterSchool},
+    /* 丑 */ {"交易", attractWealth, openBusiness, "立券"},
+    /* 寅 */ {"出行", seekMedicalCare, "治病", enterSchool},
+    /* 卯 */ {meetFriends, "美容", "沐浴", makeNets},
+    /* 辰 */ {openBusiness, "立券", "交易", attractWealth},
+    /* 巳 */ {enterSchool, "祭典", seekMedicalCare, "祈福"},
+    /* 午 */ {"祭典", "祈福", "出行", engagement},
+    /* 未 */ {"嫁娶", engagement, makeNets, attractWealth},
+    /* 申 */ {openBusiness, "出行", attractWealth, "立券"},
+    /* 酉 */ {"嫁娶", "祭典", "立券", attractWealth},
     /* 戌 */ {"祭典", "祈福", "出行", "沐浴"},
-    /* 亥 */ {"嫁娶", "纳采", "入学", "求医"},
+    /* 亥 */ {"嫁娶", engagement, enterSchool, seekMedicalCare},
 };
 
 const char* const kJiPool[12][4] = {
-    /* 子 */ {"动土", "嫁娶", "安葬", "破土"},
+    /* 子 */ {breakGround, "嫁娶", "安葬", "破土"},
     /* 丑 */ {"破土", "安葬", "嫁娶", "造作"},
-    /* 寅 */ {"嫁娶", "安葬", "动土", "破土"},
-    /* 卯 */ {"动土", "破土", "嫁娶", "安葬"},
-    /* 辰 */ {"破土", "安葬", "造作", "动土"},
-    /* 巳 */ {"安葬", "动土", "破土", "造作"},
-    /* 午 */ {"造作", "动土", "安葬", "嫁娶"},
-    /* 未 */ {"破土", "动土", "安葬", "出行"},
+    /* 寅 */ {"嫁娶", "安葬", breakGround, "破土"},
+    /* 卯 */ {breakGround, "破土", "嫁娶", "安葬"},
+    /* 辰 */ {"破土", "安葬", "造作", breakGround},
+    /* 巳 */ {"安葬", breakGround, "破土", "造作"},
+    /* 午 */ {"造作", breakGround, "安葬", "嫁娶"},
+    /* 未 */ {"破土", breakGround, "安葬", "出行"},
     /* 申 */ {"嫁娶", "安葬", "造作", "破土"},
-    /* 酉 */ {"动土", "破土", "造作", "出行"},
-    /* 戌 */ {"嫁娶", "动土", "安葬", "破土"},
-    /* 亥 */ {"动土", "破土", "安葬", "造作"},
+    /* 酉 */ {breakGround, "破土", "造作", "出行"},
+    /* 戌 */ {"嫁娶", breakGround, "安葬", "破土"},
+    /* 亥 */ {breakGround, "破土", "安葬", "造作"},
 };
 
+#undef ALMANAC_LABEL
 }  // namespace chinese_almanac
 
 // =====================================================================

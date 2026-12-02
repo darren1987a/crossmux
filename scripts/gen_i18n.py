@@ -882,13 +882,18 @@ def parse_builtin_langs(value: Optional[str], languages: List[str]) -> Optional[
         return None
     by_upper = {c.upper(): c for c in languages}
     requested = [t.strip().upper() for t in value.split(",") if t.strip()]
-    unknown = [t for t in requested if t not in by_upper]
+    all_except = requested[0] == "ALL" if requested else False
+    codes = [t[1:] for t in requested[1:] if t.startswith("-")] if all_except else requested
+    if all_except and len(codes) != len(requested) - 1:
+        raise ValueError("Use all,-CODE to exclude a language from the build")
+    unknown = [t for t in codes if t not in by_upper]
     if unknown:
         raise ValueError(
             f"Unknown language code(s) in built-in list: {', '.join(unknown)}. "
             f"Valid codes: {', '.join(languages)}"
         )
-    return {by_upper[t] for t in requested} | {"EN"}
+    selected = {by_upper[t] for t in codes}
+    return (set(languages) - selected if all_except else selected) | {"EN"}
 
 
 # ---------------------------------------------------------------------------

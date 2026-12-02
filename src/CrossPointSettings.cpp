@@ -26,7 +26,13 @@
 // Resolved here (not in the header) so I18nKeys.h — auto-generated and
 // changed on every translation edit — doesn't pull a recompile of every
 // file that includes CrossPointSettings.h.
-uint8_t CrossPointSettings::defaultLanguageIndex() { return static_cast<uint8_t>(Language::EN); }
+uint8_t CrossPointSettings::defaultLanguageIndex() {
+#ifdef CROSSMUX_WAVESHARE_ZH_TW
+  return static_cast<uint8_t>(Language::ZH_TW);
+#else
+  return static_cast<uint8_t>(Language::EN);
+#endif
+}
 
 namespace {
 

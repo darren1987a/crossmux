@@ -1012,5 +1012,7 @@ body.web-ui  {
 body.web-ui { max-width: none; min-height: 100vh; }
 .web-ui:lang(zh-CN) { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
 .web-ui:lang(zh-CN) h1, .web-ui:lang(zh-CN) h2, .web-ui:lang(zh-CN) .modal h3 { font-family: "Songti SC", STSong, "Noto Serif CJK SC", serif; }
+.web-ui:lang(zh-TW) { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+.web-ui:lang(zh-TW) h1, .web-ui:lang(zh-TW) h2, .web-ui:lang(zh-TW) .modal h3 { font-family: "Songti TC", "Noto Serif CJK TC", serif; }
 .web-ui .brand .nav-links { position: static; top: auto; z-index: auto; padding: 0; border: 0; background: transparent; }
 .web-ui .brand .nav-links a.active { background: var(--accent-color-10); color: var(--accent-color); font-weight: 650; }

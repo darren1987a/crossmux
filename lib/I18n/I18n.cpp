@@ -57,7 +57,10 @@ bool I18n::isLanguageAvailable(Language lang) {
   // strings are compiled in. Treat it as unavailable here.
   if (lang == Language::ZH_CN) return false;
 #endif
-  return true;
+  for (const auto index : SORTED_LANGUAGE_INDICES) {
+    if (index == static_cast<uint8_t>(lang)) return true;
+  }
+  return false;
 }
 
 // Generate character set for a specific language

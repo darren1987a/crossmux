@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrossMux 插件运行器</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; color: #333; }
+    #plugin-container { display: none; }
+  </style>
+</head>
+<body>
+  <h3 id="runner-status">插件运行器已启动</h3>
+  <p>此页面开启时，会执行通过 <code>/api/plugin-jobs</code> 排入队列的任务。</p>
+  <div id="plugin-container"></div>
+  <script src="/js/plugin-host.js"></script>
+  <script>
+    (async () => {
+      if (typeof loadPlugins === 'function' && await loadPlugins(null)) return;
+      document.getElementById('runner-status').textContent = '无法加载插件运行器，正在重试…';
+      setTimeout(() => location.reload(), 10000);
+    })();
+  </script>
+</body>
+</html>
